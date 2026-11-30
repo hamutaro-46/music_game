@@ -18,7 +18,7 @@ public class MusicChart : ScriptableObject
         {
             if (string.IsNullOrEmpty(pattern[i]))
             {
-                pattern[i] = "0,0,0";
+                pattern[i] = "0,0,0,0";
             }
         }
     }

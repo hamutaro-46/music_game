@@ -22,7 +22,8 @@ public class BpmNoteSpawner : MonoBehaviour
     {
         A,
         S,
-        D,
+        K,
+        L,
     }
 
     public KeyType keyType; // 担当するキー
@@ -51,9 +52,7 @@ public class BpmNoteSpawner : MonoBehaviour
         for (int step = 0; step < totalSteps; step++)
         {
             int[] pattern = Array.ConvertAll(musicChart.pattern[step].Split(','), int.Parse);
-            if (keyType == KeyType.A && pattern[0] == 0) continue;
-            if (keyType == KeyType.S && pattern[1] == 0) continue;
-            if (keyType == KeyType.D && pattern[2] == 0) continue;
+            if (pattern[(int)keyType] == 0) continue; 
 
             float beatIndex = step / (float)musicChart.subdivision; // 現在のビートインデックス
 

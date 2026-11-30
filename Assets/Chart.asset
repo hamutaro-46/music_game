@@ -12,9 +12,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12948f21c28479d478c5b717b574571d, type: 3}
   m_Name: Chart
   m_EditorClassIdentifier: Assembly-CSharp::MusicChart
-  bpm: 0
-  offset: 0
-  beatsPerBar: 0
-  beats: 0
-  subdivision: 0
-  pattern: []
+  bpm: 170
+  offset: 2
+  beatsPerBar: 4
+  beats: 4
+  subdivision: 2
+  pattern:
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
+  - 0,0,0
