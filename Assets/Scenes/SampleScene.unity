@@ -185,7 +185,7 @@ MonoBehaviour:
   noteSpeed: 5
   musicChart: {fileID: 11400000, guid: 8199e49b12816f040b3adda3d3d23be2, type: 2}
   musicPlayer: {fileID: 899417201}
-  keyType: 0
+  keyType: 1
 --- !u!4 &359028569
 Transform:
   m_ObjectHideFlags: 0
@@ -212,7 +212,7 @@ GameObject:
   - component: {fileID: 394657174}
   - component: {fileID: 394657173}
   m_Layer: 0
-  m_Name: NoteSpawner ;
+  m_Name: NoteSpawner K
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -236,7 +236,7 @@ MonoBehaviour:
   noteSpeed: 5
   musicChart: {fileID: 11400000, guid: 8199e49b12816f040b3adda3d3d23be2, type: 2}
   musicPlayer: {fileID: 899417201}
-  keyType: 0
+  keyType: 2
 --- !u!4 &394657174
 Transform:
   m_ObjectHideFlags: 0
@@ -316,7 +316,7 @@ GameObject:
   - component: {fileID: 513835975}
   - component: {fileID: 513835974}
   m_Layer: 0
-  m_Name: Judgeline ;
+  m_Name: Judgeline K
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -334,9 +334,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0603afdd7c4ed84fb99d042c943ff4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JudgeLine
-  inputKey: 59
-  perfectRange: 0.2
-  goodRange: 0.4
+  inputKey: 107
+  perfectRange: 0.4
+  goodRange: 0.8
   judgeText: {fileID: 984417549}
   scoreManager: {fileID: 2143339307}
 --- !u!61 &513835975
@@ -1032,7 +1032,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 37985e5f1336df14985dbd37cb0420d5, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.313
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -1127,7 +1127,7 @@ GameObject:
   - component: {fileID: 970393101}
   - component: {fileID: 970393100}
   m_Layer: 0
-  m_Name: 'NoteSpawner :'
+  m_Name: NoteSpawner L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1151,7 +1151,7 @@ MonoBehaviour:
   noteSpeed: 5
   musicChart: {fileID: 11400000, guid: 8199e49b12816f040b3adda3d3d23be2, type: 2}
   musicPlayer: {fileID: 899417201}
-  keyType: 0
+  keyType: 3
 --- !u!4 &970393101
 Transform:
   m_ObjectHideFlags: 0
@@ -1319,7 +1319,7 @@ GameObject:
   - component: {fileID: 1691218859}
   - component: {fileID: 1691218858}
   m_Layer: 0
-  m_Name: 'Judgeline :'
+  m_Name: Judgeline L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1411,9 +1411,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0603afdd7c4ed84fb99d042c943ff4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JudgeLine
-  inputKey: 58
-  perfectRange: 0.2
-  goodRange: 0.4
+  inputKey: 108
+  perfectRange: 0.4
+  goodRange: 0.8
   judgeText: {fileID: 984417549}
   scoreManager: {fileID: 2143339307}
 --- !u!61 &1691218859
@@ -1494,8 +1494,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JudgeLine
   inputKey: 97
-  perfectRange: 0.2
-  goodRange: 0.4
+  perfectRange: 0.4
+  goodRange: 0.8
   judgeText: {fileID: 984417549}
   scoreManager: {fileID: 2143339307}
 --- !u!61 &1705762635
@@ -1754,8 +1754,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JudgeLine
   inputKey: 115
-  perfectRange: 0.2
-  goodRange: 0.4
+  perfectRange: 0.4
+  goodRange: 0.8
   judgeText: {fileID: 984417549}
   scoreManager: {fileID: 2143339307}
 --- !u!61 &2084328809
