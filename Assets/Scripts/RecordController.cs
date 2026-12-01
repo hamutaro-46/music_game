@@ -17,8 +17,8 @@ public class RecordController : MonoBehaviour
             musicChart,
             noteRecordManager.times_A,
             noteRecordManager.times_S,
-            noteRecordManager.times_K,   // ← times_D から変更
-            noteRecordManager.times_L    // ← 追加
+            noteRecordManager.times_K,
+            noteRecordManager.times_L
         );
     }
 }

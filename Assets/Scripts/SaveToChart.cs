@@ -10,31 +10,32 @@ public static class ChartSaver
         MusicChart chart,
         List<float> times_A,
         List<float> times_S,
-        List<float> times_D)
+        List<float> times_K,
+        List<float> times_L)
     {
         int totalSteps = chart.beats * chart.beatsPerBar * chart.subdivision;
         float secPerStep = (60f / chart.bpm) / chart.subdivision;
 
-        if(chart.pattern == null || chart.pattern.Length != totalSteps)
+        if (chart.pattern == null || chart.pattern.Length != totalSteps)
         {
             chart.pattern = new string[totalSteps];
         }
 
         for (int i = 0; i < totalSteps; i++)
         {
-            chart.pattern[i] = "0,0,0";
+            chart.pattern[i] = "0,0,0,0";
         }
 
         void Apply(List<float> times, int laneIndex)
         {
-            foreach(float t in times)
+            foreach (float t in times)
             {
                 float adjustedTime = t - chart.offset;
                 int stepIndex = Mathf.RoundToInt(adjustedTime / secPerStep);
                 if (stepIndex < 0 || stepIndex >= totalSteps) continue;
 
                 string[] lanes = chart.pattern[stepIndex].Split(',');
-                if (lanes.Length != 3) lanes = new[] { "0", "0", "0" };
+                if (lanes.Length != 4) lanes = new[] { "0", "0", "0", "0" };
 
                 lanes[laneIndex] = "1";
                 chart.pattern[stepIndex] = string.Join(",", lanes);
@@ -43,7 +44,8 @@ public static class ChartSaver
 
         Apply(times_A, 0);
         Apply(times_S, 1);
-        Apply(times_D, 2);
+        Apply(times_K, 2);
+        Apply(times_L, 3);
 
 #if UNITY_EDITOR
         EditorUtility.SetDirty(chart);

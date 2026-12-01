@@ -40,3 +40,20 @@ public class NoteRecordManager : MonoBehaviour
             times_L.Add(t);
         }
     }
+
+    public void StartRecording()
+    {
+        Recording = true;
+        times_A.Clear();
+        times_S.Clear();
+        times_K.Clear();
+        times_L.Clear();
+        musicPlayer.MusicPlay();
+    }
+
+    public void StopRecording()
+    {
+        Recording = false;
+        musicPlayer.MusicStop();
+    }
+}
