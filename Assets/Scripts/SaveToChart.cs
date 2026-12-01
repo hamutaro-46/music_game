@@ -1,0 +1,53 @@
+using System.Collections.Generic;
+using UnityEngine;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
+
+public static class ChartSaver
+{
+    public static void SaveToChart(
+        MusicChart chart,
+        List<float> times_A,
+        List<float> times_S,
+        List<float> times_D)
+    {
+        int totalSteps = chart.beats * chart.beatsPerBar * chart.subdivision;
+        float secPerStep = (60f / chart.bpm) / chart.subdivision;
+
+        if(chart.pattern == null || chart.pattern.Length != totalSteps)
+        {
+            chart.pattern = new string[totalSteps];
+        }
+
+        for (int i = 0; i < totalSteps; i++)
+        {
+            chart.pattern[i] = "0,0,0";
+        }
+
+        void Apply(List<float> times, int laneIndex)
+        {
+            foreach(float t in times)
+            {
+                float adjustedTime = t - chart.offset;
+                int stepIndex = Mathf.RoundToInt(adjustedTime / secPerStep);
+                if (stepIndex < 0 || stepIndex >= totalSteps) continue;
+
+                string[] lanes = chart.pattern[stepIndex].Split(',');
+                if (lanes.Length != 3) lanes = new[] { "0", "0", "0" };
+
+                lanes[laneIndex] = "1";
+                chart.pattern[stepIndex] = string.Join(",", lanes);
+            }
+        }
+
+        Apply(times_A, 0);
+        Apply(times_S, 1);
+        Apply(times_D, 2);
+
+#if UNITY_EDITOR
+        EditorUtility.SetDirty(chart);
+        AssetDatabase.SaveAssets();
+#endif
+    }
+}
