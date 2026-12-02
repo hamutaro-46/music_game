@@ -13,8 +13,8 @@ public static class ChartSaver
         List<float> times_K,
         List<float> times_L)
     {
-        int totalSteps = chart.beats * chart.beatsPerBar * chart.subdivision;
-        float secPerStep = (60f / chart.bpm) / chart.subdivision;
+        int totalSteps = chart.TotalSteps;
+        float secPerStep = chart.SecPerStep;
 
         if (chart.pattern == null || chart.pattern.Length != totalSteps)
         {
@@ -41,6 +41,9 @@ public static class ChartSaver
                 chart.pattern[stepIndex] = string.Join(",", lanes);
             }
         }
+
+        Debug.Log($"[SaveToChart] totalSteps={totalSteps}, secPerStep={secPerStep}, offset={chart.offset}, " +
+          $"A={times_A?.Count}, S={times_S?.Count}, K={times_K?.Count}, L={times_L?.Count}");
 
         Apply(times_A, 0);
         Apply(times_S, 1);
