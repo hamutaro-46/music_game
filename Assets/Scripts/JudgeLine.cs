@@ -26,12 +26,15 @@ public class JudgeLine : MonoBehaviour
     {
         if (Input.GetKeyDown(inputKey))
         {
+            Debug.Log($"[{name}] {inputKey} 押下 / 範囲内ノーツ数: {notesInRange.Count}");
             JudgeNearestNotes();
         }
     }
 
     private void JudgeNearestNotes()
     {
+        // 破棄済み（null）のノーツをリストから取り除く
+        notesInRange.RemoveAll(n => n == null);
         if (notesInRange.Count == 0) return;
 
         // 最も近いノーツを見つける
@@ -40,8 +43,6 @@ public class JudgeLine : MonoBehaviour
 
         foreach (Transform note in notesInRange)
         {
-            if (note == null) continue;
-
             float dist = Mathf.Abs(note.position.y - transform.position.y);
             if (dist < bestDist)
             {
@@ -50,16 +51,18 @@ public class JudgeLine : MonoBehaviour
             }
         }
 
+        if (bestNote == null) return;
+
         // 距離に応じてPerfect、Good、Missを判定する
         if (bestDist <= perfectRange)
         {
             ShowJudge("Perfect!", Color.yellow);
-            if(scoreManager) scoreManager.AddScore(PERFECT_POINT); // スコアを300点追加 
+            if (scoreManager) scoreManager.AddScore(PERFECT_POINT);
         }
         else if (bestDist <= goodRange)
         {
             ShowJudge("Good", Color.green);
-            if(scoreManager) scoreManager.AddScore(GOOD_POINT); // スコアを100点追加 
+            if (scoreManager) scoreManager.AddScore(GOOD_POINT);
         }
         else
         {
