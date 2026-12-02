@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -31,9 +30,14 @@ public class BpmNoteSpawner : MonoBehaviour
     void Start()
     {
         // 設定値のチェック
-        if (!notePrefab || !noteSpawnPoint || !judgeLine)
+        if (!notePrefab || !noteSpawnPoint || !judgeLine || !musicChart || !musicPlayer)
         {
-            Debug.LogWarning("ノーツのプレハブ、出現位置、判定ラインのいずれかが設定されていません。");
+            Debug.LogWarning("ノーツのプレハブ、出現位置、判定ライン、MusicChart、MusicPlayer のいずれかが設定されていません。");
+            return;
+        }
+        if (musicChart.pattern == null || musicChart.pattern.Length == 0)
+        {
+            Debug.LogWarning("MusicChart の pattern が空です。");
             return;
         }
 
@@ -41,25 +45,26 @@ public class BpmNoteSpawner : MonoBehaviour
         float distance = Mathf.Abs(noteSpawnPoint.position.y - judgeLine.position.y);
         fallTime = distance / noteSpeed;
 
-        // BPMから1拍の秒数を計算
-        float secPerBeat = 60f / musicChart.bpm;
+        // 1ステップの秒数（保存側の ChartSaver と同じ計算）
+        float secPerStep = musicChart.SecPerStep;
 
-        // 何ステップ（四分 / 八分 / 十六分）分のノーツを出すか
-        int totalSteps = musicChart.beats * musicChart.beatsPerBar * musicChart.subdivision;
-        Debug.Log(totalSteps);
+        // pattern の実際の長さだけ読む（範囲外エラーを防ぐ）
+        int totalSteps = musicChart.pattern.Length;
+        int lane = (int)keyType;
         hitTimes.Clear();
 
         for (int step = 0; step < totalSteps; step++)
         {
-            int[] pattern = Array.ConvertAll(musicChart.pattern[step].Split(','), int.Parse);
-            if (pattern[(int)keyType] == 0) continue; 
-
-            float beatIndex = step / (float)musicChart.subdivision; // 現在のビートインデックス
+            string[] lanes = musicChart.pattern[step].Split(',');
+            if (lanes.Length <= lane) continue;                  // 形式がおかしい行は飛ばす
+            if (lanes[lane].Trim() != "1") continue;             // このレーンにノーツがなければ飛ばす
 
             // 曲開始からのPerfect 中心タイミング（秒）
-            float hitTime = musicChart.offset + beatIndex * secPerBeat;
+            float hitTime = musicChart.offset + step * secPerStep;
             hitTimes.Add(hitTime);
         }
+
+        Debug.Log($"[{keyType}] ノーツ数: {hitTimes.Count}");
 
         // 曲の再生
         musicPlayer.MusicPlay();
@@ -67,15 +72,13 @@ public class BpmNoteSpawner : MonoBehaviour
 
     void Update()
     {
-        if (index >= hitTimes.Count) return;
         if (!notePrefab) return;
 
         // 現在の「曲時間」
         float currentTime = musicPlayer.CurrentTime;
 
-        float spawnTime = hitTimes[index] - fallTime;
-
-        if (currentTime >= spawnTime)
+        // 1フレームに複数ノーツの出現タイミングが来ても取りこぼさない
+        while (index < hitTimes.Count && currentTime >= hitTimes[index] - fallTime)
         {
             SpawnNote();
             index++;
