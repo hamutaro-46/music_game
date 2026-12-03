@@ -335,7 +335,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JudgeLine
   inputKey: 107
-  perfectRange: 0.4
+  perfectRange: 0.5
   goodRange: 0.8
   judgeText: {fileID: 984417549}
   scoreManager: {fileID: 2143339307}
@@ -1412,7 +1412,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JudgeLine
   inputKey: 108
-  perfectRange: 0.4
+  perfectRange: 0.5
   goodRange: 0.8
   judgeText: {fileID: 984417549}
   scoreManager: {fileID: 2143339307}
@@ -1494,7 +1494,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JudgeLine
   inputKey: 97
-  perfectRange: 0.4
+  perfectRange: 0.5
   goodRange: 0.8
   judgeText: {fileID: 984417549}
   scoreManager: {fileID: 2143339307}
@@ -1754,7 +1754,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JudgeLine
   inputKey: 115
-  perfectRange: 0.4
+  perfectRange: 0.5
   goodRange: 0.8
   judgeText: {fileID: 984417549}
   scoreManager: {fileID: 2143339307}
