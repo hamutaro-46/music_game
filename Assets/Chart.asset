@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Chart
   m_EditorClassIdentifier: Assembly-CSharp::MusicChart
   bpm: 170
-  offset: 1.85
+  offset: 1.875
   beatsPerBar: 4
   beats: 804
   subdivision: 2
