@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public class JudgeLine : MonoBehaviour
@@ -7,91 +6,80 @@ public class JudgeLine : MonoBehaviour
     private const int GOOD_POINT    = 100; // グッド時の加算点数
 
     [SerializeField] private KeyCode inputKey = KeyCode.Space; // 判定ラインに対応するキー
-    [SerializeField] private float perfectRange = 0.1f; // パーフェクト判定の範囲
-    [SerializeField] private float goodRange  = 0.3f; // グッド判定の範囲
+    [SerializeField] private float perfectRange = 0.3f; // パーフェクト判定の範囲
+    [SerializeField] private float goodRange    = 0.6f; // グッド判定の範囲
+    [SerializeField] private float laneHalfWidth = 0.9f; // このレーンの幅の半分（左右どこまでを自分のレーンとするか）
     [SerializeField] private JudgeTextDisplay judgeDisplay; // 判定結果を表示するテキスト
     [SerializeField] private ScoreManager scoreManager; // scoreManagerへの参照
-
-    // 判定ライン付近にいるノーツのリスト
-    private readonly List<Transform> notesInRange = new List<Transform>();
 
     void Update()
     {
         if (Input.GetKeyDown(inputKey))
         {
-            Debug.Log($"[{name}] {inputKey} 押下 / 範囲内ノーツ数: {notesInRange.Count}"); // 確認用（あとで消す）
-            JudgeNearestNotes();
+            JudgeNearestNote();
         }
+
+        CheckMissedNotes();
     }
 
-    private void JudgeNearestNotes()
+    // キーが押されたとき：一番近いノーツを判定する
+    private void JudgeNearestNote()
     {
-        // 破棄済み（null）のノーツをリストから取り除く
-        notesInRange.RemoveAll(n => n == null);
-        if (notesInRange.Count == 0) return;
-
-        // 最も近いノーツを見つける
         Transform bestNote = null;
         float bestDist = float.MaxValue;
 
-        foreach (Transform note in notesInRange)
+        foreach (GameObject note in GameObject.FindGameObjectsWithTag("Note"))
         {
-            float dist = Mathf.Abs(note.position.y - transform.position.y);
+            if (!IsInMyLane(note.transform)) continue;
+
+            float dist = Mathf.Abs(note.transform.position.y - transform.position.y);
             if (dist < bestDist)
             {
                 bestDist = dist;
-                bestNote = note;
+                bestNote = note.transform;
             }
         }
 
-        if (bestNote == null) return;
+        // 判定の範囲内にノーツがなければ何もしない（早押ししても Miss にならない）
+        if (bestNote == null || bestDist > goodRange) return;
 
-        // 距離に応じてPerfect、Good、Missを判定する
         if (bestDist <= perfectRange)
         {
             ShowJudge("Perfect!", Color.yellow);
             if (scoreManager) scoreManager.AddScore(PERFECT_POINT);
         }
-        else if (bestDist <= goodRange)
+        else
         {
             ShowJudge("Good", Color.green);
             if (scoreManager) scoreManager.AddScore(GOOD_POINT);
         }
-        else
-        {
-            ShowJudge("Miss", Color.gray);
-        }
 
-        // 判定したノーツをリストから削除し、シーンからも削除する
-        notesInRange.Remove(bestNote);
         Destroy(bestNote.gameObject);
+    }
+
+    // 判定ラインを通り過ぎたノーツを Miss にして消す
+    private void CheckMissedNotes()
+    {
+        foreach (GameObject note in GameObject.FindGameObjectsWithTag("Note"))
+        {
+            if (!IsInMyLane(note.transform)) continue;
+
+            if (note.transform.position.y < transform.position.y - goodRange)
+            {
+                ShowJudge("Miss", Color.gray);
+                Destroy(note);
+            }
+        }
+    }
+
+    // ノーツがこの判定ラインのレーンにいるか
+    private bool IsInMyLane(Transform note)
+    {
+        return Mathf.Abs(note.position.x - transform.position.x) <= laneHalfWidth;
     }
 
     private void ShowJudge(string text, Color color)
     {
         if (judgeDisplay) judgeDisplay.Show(text, color);
-    }
-
-    // 判定ラインのTriggerにノーツが入ったとき
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (!collision.CompareTag("Note")) return;
-
-        if (!notesInRange.Contains(collision.transform))
-        {
-            notesInRange.Add(collision.transform);
-        }
-    }
-
-    // 判定ラインのTriggerからノーツが出たとき
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        if (!collision.CompareTag("Note")) return;
-
-        if (notesInRange.Contains(collision.transform))
-        {
-            ShowJudge("Miss", Color.grey);
-            notesInRange.Remove(collision.transform);
-        }
     }
 }
