@@ -41,17 +41,29 @@ public class JudgeLine : MonoBehaviour
         }
 
         // 判定の範囲内にノーツがなければ何もしない（早押ししても Miss にならない）
-        if (bestNote == null || bestDist > goodRange) return;
+                // 判定の範囲内にノーツがなければ何もしない（確認用のログ付き）
+        if (bestNote == null)
+        {
+            Debug.Log($"[{name}] {inputKey}：レーン内にノーツがない");
+            return;
+        }
+        if (bestDist > goodRange)
+        {
+            float diff = bestNote.position.y - transform.position.y;
+            string timing = diff > 0 ? "早すぎ" : "遅すぎ";
+            Debug.Log($"[{name}] {inputKey}：{timing}（距離 {bestDist:F2} / Good Range {goodRange}）");
+            return;
+        }
 
         if (bestDist <= perfectRange)
         {
             ShowJudge("Perfect!", Color.yellow);
-            if (scoreManager) scoreManager.AddScore(PERFECT_POINT);
+            if (scoreManager) scoreManager.AddPerfect(); 
         }
         else
         {
             ShowJudge("Good", Color.green);
-            if (scoreManager) scoreManager.AddScore(GOOD_POINT);
+            if (scoreManager) scoreManager.AddGood();  
         }
 
         Destroy(bestNote.gameObject);
@@ -67,6 +79,7 @@ public class JudgeLine : MonoBehaviour
             if (note.transform.position.y < transform.position.y - goodRange)
             {
                 ShowJudge("Miss", Color.gray);
+                if (scoreManager) scoreManager.AddMiss();
                 Destroy(note);
             }
         }
